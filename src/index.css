@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090f;
+  --color-bg-secondary: #0c101a;
+  --color-accent: #368bff;
+  --color-accent-secondary: #8b5cff;
+  --color-ink: #f5f7ff;
+  --color-muted: #929baf;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #07090f;
+  --bg-secondary: #0c101a;
+  --accent: #368bff;
+  --accent-secondary: #8b5cff;
+  --ink: #f5f7ff;
+  --muted: #929baf;
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main section {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background: rgba(54, 139, 255, 0.35);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.engineering-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62rem 40rem at 12% 10%, rgba(54, 139, 255, 0.14), transparent 62%),
+    radial-gradient(54rem 38rem at 88% 22%, rgba(139, 92, 255, 0.13), transparent 60%),
+    radial-gradient(48rem 36rem at 52% 62%, rgba(54, 139, 255, 0.08), transparent 65%),
+    radial-gradient(52rem 36rem at 82% 88%, rgba(139, 92, 255, 0.10), transparent 65%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 56px 56px, 56px 56px;
+}
+
+.engineering-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, transparent 45%, rgba(7, 9, 15, 0.72) 100%);
+}
+
+/* Layered so Tailwind position/overflow utilities override cleanly */
+@layer components {
+  .glass-base {
+    background: rgba(12, 16, 26, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 12px 40px rgba(0, 0, 0, 0.25);
+    border-radius: 28px;
+  }
+
+  .glass-raised {
+    background: rgba(15, 20, 32, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+      0 20px 60px rgba(0, 0, 0, 0.34);
+    border-radius: 24px;
+  }
+
+  .glass-floating {
+    position: relative;
+    overflow: hidden;
+    background: rgba(13, 18, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 22px 64px rgba(0, 0, 0, 0.42);
+    border-radius: 9999px;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-base {
+      background: rgba(255, 255, 255, 0.026);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+    }
+
+    .glass-raised {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .glass-floating {
+      background: rgba(12, 16, 26, 0.68);
+      backdrop-filter: blur(32px) saturate(185%);
+      -webkit-backdrop-filter: blur(32px) saturate(185%);
+    }
+  }
+
+  .glass-floating::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.07) 42%,
+      rgba(255, 255, 255, 0.13) 50%,
+      rgba(255, 255, 255, 0.04) 58%,
+      transparent 80%
+    );
+    transform: translateX(-110%);
+    animation: specular-sweep 11s var(--ease-luxury) infinite;
+  }
+}
+
+@keyframes specular-sweep {
+  0%, 62% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+.journey-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.journey-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+.journey-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(54, 139, 255, 0.6), rgba(139, 92, 255, 0.6));
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-floating::before {
+    animation: none;
+    display: none;
+  }
+}
